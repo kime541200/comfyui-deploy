@@ -1,0 +1,7 @@
+tasks: MiniMax H3 (R2V / I2V / T2V) 與通用地端影片生成（搭配 local-video-gen）
+extends: base
+nodes:
+  - ComfyUI-VideoHelperSuite
+  - ComfyUI-KJNodes
+  - ComfyUI-MMAudio
+  - Comfyui_Minimax_h3_latent_Upscaler
