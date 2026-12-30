@@ -49,6 +49,14 @@ docker compose down --remove-orphans
 PROFILE=wan-smooth docker compose up -d --build
 ```
 
+### 閒置自動卸載模型（`idle-unloader` Sidecar）
+
+`docker-compose.yml` 隨附輕量 `idle-unloader` sidecar（執行 [`idle_unloader.py`](idle_unloader.py)），會定期檢查 ComfyUI 的 `/queue` 與 `/history?max_items=1`，在連續閒置超過設定時間後自動呼叫 `POST /free`（`unload_models: true, free_memory: true`）釋放 VRAM 與快取：
+
+- 預設閒置時間：`IDLE_UNLOAD_SECONDS=600`（10 分鐘），可於 `.env` 調整；設為 `0` 則停用自動卸載。
+- 檢查間隔：`IDLE_CHECK_INTERVAL=15`（秒）。
+- 查看卸載紀錄：`docker logs -f comfyui-idle-unloader`。
+
 ---
 
 ## 4. 搭配 `pose-gallery` Profile 準備多圖角色合成模型

@@ -35,3 +35,17 @@ services:
     image: comfyui:${PROFILE:-default}
     container_name: comfyui
     restart: unless-stopped
+
+  idle-unloader:
+    image: python:3.12-alpine
+    container_name: comfyui-idle-unloader
+    depends_on:
+      - comfyui
+    environment:
+      COMFYUI_URL: http://comfyui:8188
+      IDLE_UNLOAD_SECONDS: ${IDLE_UNLOAD_SECONDS:-600}
+      IDLE_CHECK_INTERVAL: ${IDLE_CHECK_INTERVAL:-15}
+    volumes:
+      - ./idle_unloader.py:/app/idle_unloader.py:ro
+    command: ["python", "-u", "/app/idle_unloader.py"]
+    restart: unless-stopped
